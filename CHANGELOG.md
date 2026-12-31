@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b8c245] - 2026-12-31 11:16:14 IST
+
+- **Progression**: `395a5c7` --> `a23662a` --> `0b8c245`
+- **Old Commit Hash**: `395a5c7`
+- **New Commit Hash**: `0b8c245`
+- **Timestamp (IST)**: `2026-12-31 11:16:14 IST`
+- **Commit Message**: `feat(members): add SQLite member management with add/edit/delete, search, and profile view`
+
+### Progression Summary
+Added MemberProfile and PatrolZoneOption domain models omitting password hashes from UI state.
+Implemented MemberRepository backed by the shared SQLite database with transactional Add (salted SHA-256 hashing), Edit, Delete, sync_queue offline logging, and parameterized search across name, ID, username, and zone/area.
+Built MembersScreen, reusable MemberFormSheet, and MemberProfileScreen (duty/attendance stats, role/sync badges, Edit & Delete with confirmation dialog) wired from AdminDashboardScreen.
+Added real SQLite CRUD/search tests and widget confirmation tests; verified flutter analyze (0 issues) and flutter test (16/16 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were recorded beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The commit directly implements the user's request for member management (add, edit, delete with confirmation, search by name/ID/area, and view member profile).
+All analyzer checks and SQLite/widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [395a5c7] - 2026-12-31 11:14:21 IST
 
 - **Progression**: `67d916b` --> `f1d456d` --> `395a5c7`
