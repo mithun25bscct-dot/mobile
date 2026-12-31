@@ -1,6 +1,8 @@
 import 'package:community_patrol/core/constants/app_constants.dart';
 import 'package:community_patrol/core/database/app_database.dart';
 import 'package:community_patrol/core/theme/app_theme.dart';
+import 'package:community_patrol/features/auth/data/auth_repository.dart';
+import 'package:community_patrol/features/auth/domain/app_user.dart';
 import 'package:community_patrol/features/onboarding/data/onboarding_repository.dart';
 import 'package:community_patrol/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +20,20 @@ class _InMemoryOnboardingRepository extends OnboardingRepository {
 
   @override
   Future<void> reset() async => _completed = false;
+}
+
+class _StubAuthRepository extends AuthRepository {
+  @override
+  Future<void> seedDefaultsIfNeeded() async {}
+
+  @override
+  Future<bool> isOnline() async => true;
+
+  @override
+  Future<int> getPendingSyncCount() async => 0;
+
+  @override
+  Future<AppUser?> getCurrentUser() async => null;
 }
 
 void main() {
@@ -61,7 +77,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.dark,
-          home: OnboardingScreen(onboardingRepository: repo),
+          home: OnboardingScreen(
+            onboardingRepository: repo,
+            authRepository: _StubAuthRepository(),
+          ),
         ),
       );
 
@@ -79,7 +98,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(await repo.isCompleted(), isTrue);
-      expect(find.text('Create Your Account'), findsOneWidget);
+      expect(find.text('Create Account'), findsOneWidget);
     });
 
     testWidgets('saves completion when Login is tapped', (tester) async {
@@ -88,7 +107,10 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.dark,
-          home: OnboardingScreen(onboardingRepository: repo),
+          home: OnboardingScreen(
+            onboardingRepository: repo,
+            authRepository: _StubAuthRepository(),
+          ),
         ),
       );
 
@@ -96,7 +118,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(await repo.isCompleted(), isTrue);
-      expect(find.text('Welcome Back'), findsOneWidget);
+      expect(find.text('Sign In'), findsOneWidget);
     });
   });
 }

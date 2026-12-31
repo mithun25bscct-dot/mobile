@@ -1,4 +1,6 @@
 import 'package:community_patrol/app.dart';
+import 'package:community_patrol/features/auth/data/auth_repository.dart';
+import 'package:community_patrol/features/auth/domain/app_user.dart';
 import 'package:community_patrol/features/onboarding/data/onboarding_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,13 +17,26 @@ class _InMemoryOnboardingRepository extends OnboardingRepository {
   Future<void> reset() async => _completed = false;
 }
 
+class _StubAuthRepository extends AuthRepository {
+  @override
+  Future<void> seedDefaultsIfNeeded() async {}
+
+  @override
+  Future<bool> isOnline() async => true;
+
+  @override
+  Future<int> getPendingSyncCount() async => 0;
+
+  @override
+  Future<AppUser?> getCurrentUser() async => null;
+}
+
 void main() {
   testWidgets('Splash screen shows Nightcore Shield and routes to Onboarding', (tester) async {
-    final repo = _InMemoryOnboardingRepository();
-
     await tester.pumpWidget(
       CommunityPatrolApp(
-        onboardingRepository: repo,
+        onboardingRepository: _InMemoryOnboardingRepository(),
+        authRepository: _StubAuthRepository(),
         splashDuration: const Duration(milliseconds: 200),
       ),
     );

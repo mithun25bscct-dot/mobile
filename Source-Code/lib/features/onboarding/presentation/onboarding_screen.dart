@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/nightcore_shield_logo.dart';
-import '../../auth/presentation/auth_entry_placeholder.dart';
+import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/auth_screen.dart';
 import '../data/onboarding_repository.dart';
 
 class _OnboardingPageData {
@@ -30,9 +31,11 @@ class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({
     super.key,
     required this.onboardingRepository,
+    required this.authRepository,
   });
 
   final OnboardingRepository onboardingRepository;
+  final AuthRepository authRepository;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -85,16 +88,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
   ];
 
-  Future<void> _completeAndNavigate(AuthEntryMode mode) async {
+  Future<void> _completeAndNavigate(AuthScreenMode mode) async {
     if (_saving) return;
     setState(() => _saving = true);
     await widget.onboardingRepository.markCompleted();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => AuthEntryPlaceholder(
-          initialTab: mode,
-          onboardingRepository: widget.onboardingRepository,
+        builder: (_) => AuthScreen(
+          authRepository: widget.authRepository,
+          initialMode: mode,
         ),
       ),
     );
@@ -184,7 +187,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: FilledButton.icon(
                   onPressed: _saving
                       ? null
-                      : () => _completeAndNavigate(AuthEntryMode.register),
+                      : () => _completeAndNavigate(AuthScreenMode.register),
                   icon: const Icon(Icons.rocket_launch_outlined),
                   label: Text(_saving ? 'Saving...' : 'Get Started'),
                 ),
@@ -205,7 +208,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   onPressed: _saving
                       ? null
-                      : () => _completeAndNavigate(AuthEntryMode.login),
+                      : () => _completeAndNavigate(AuthScreenMode.login),
                   icon: const Icon(Icons.login_rounded),
                   label: const Text('Login'),
                 ),

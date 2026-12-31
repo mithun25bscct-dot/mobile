@@ -3,7 +3,7 @@
 > **Platform:** Android & Desktop/Test (Flutter + SQLite)  
 > **Package ID:** `com.example.community_patrol` (`community_patrol`)  
 > **Database:** Single shared SQLite database (`community_patrol.db`)  
-> **Status:** In Progress — Animated Splash & Onboarding Completed
+> **Status:** In Progress — Milestone M1 Completed (Offline/Online SQLite Auth & Roles)
 
 ---
 
@@ -71,8 +71,8 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 | **Step 2** | Implementation plan & shared SQLite schema | Done |
 | **Step 3** | Clean Architecture skeleton (`core/`, `shared/widgets/`, `features/`), SQLite & crypto deps, salted `PasswordHasher` | Done |
 | **M0** | Animated Nightcore Shield splash screen (`CustomPainter`), 3-page onboarding (Community Safety, Fair Scheduling, Patrol Management), Get Started / Login CTAs saved in SQLite `app_settings` | Done |
-| **M1** | Shared SQLite DB (9 tables), entities, repositories & local Auth | Next |
-| **M2** | App shell, role dashboard & offline/online sync banner | Pending |
+| **M1** | Shared SQLite DB (`app_settings`, `zones`, `users`, `sync_queue`), salted registration/login (email or username), logout, password change, role-based access (Admin / Leader / Member), input validation, offline queue & sync | Done |
+| **M2** | App shell, role dashboard & offline/online sync banner | Next |
 | **M3** | Patrol scheduling (create, assign, filter shifts) | Pending |
 | **M4** | Attendance check-in / check-out & logs | Pending |
 | **M5** | Incident reporting, triage & local notifications | Pending |

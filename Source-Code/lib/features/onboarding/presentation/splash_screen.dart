@@ -5,22 +5,26 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/nightcore_shield_logo.dart';
-import '../../auth/presentation/auth_entry_placeholder.dart';
+import '../../auth/data/auth_repository.dart';
+import '../../auth/presentation/auth_home_screen.dart';
+import '../../auth/presentation/auth_screen.dart';
 import '../data/onboarding_repository.dart';
 import 'onboarding_screen.dart';
 
 /// Animated splash screen displaying the custom Nightcore Shield logo.
 ///
-/// Checks SQLite `app_settings` (`onboarding_completed`) while animating, then
-/// routes to [OnboardingScreen] for first-time users or directly to auth.
+/// Checks SQLite `app_settings` (`onboarding_completed`) and active session
+/// while animating, then routes to Onboarding, AuthScreen, or AuthHomeScreen.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     required this.onboardingRepository,
+    required this.authRepository,
     this.splashDuration = const Duration(milliseconds: 1900),
   });
 
   final OnboardingRepository onboardingRepository;
+  final AuthRepository authRepository;
   final Duration splashDuration;
 
   @override
@@ -62,13 +66,23 @@ class _SplashScreenState extends State<SplashScreen>
   void _scheduleNavigation() {
     _navigationTimer = Timer(widget.splashDuration, () async {
       final completed = await widget.onboardingRepository.isCompleted();
+      final currentUser =
+          completed ? await widget.authRepository.getCurrentUser() : null;
       if (!mounted) return;
-      final Widget target = completed
-          ? AuthEntryPlaceholder(
-              initialTab: AuthEntryMode.login,
-              onboardingRepository: widget.onboardingRepository,
-            )
-          : OnboardingScreen(onboardingRepository: widget.onboardingRepository);
+      final Widget target;
+      if (!completed) {
+        target = OnboardingScreen(
+          onboardingRepository: widget.onboardingRepository,
+          authRepository: widget.authRepository,
+        );
+      } else if (currentUser != null) {
+        target = AuthHomeScreen(
+          user: currentUser,
+          authRepository: widget.authRepository,
+        );
+      } else {
+        target = AuthScreen(authRepository: widget.authRepository);
+      }
 
       Navigator.of(context).pushReplacement(
         PageRouteBuilder<void>(

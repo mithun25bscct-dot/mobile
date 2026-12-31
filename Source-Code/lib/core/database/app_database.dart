@@ -5,7 +5,8 @@ import '../constants/app_constants.dart';
 
 /// Singleton helper for the single shared SQLite database (`community_patrol.db`).
 ///
-/// Uses real parameterized SQLite queries across all modules.
+/// Uses real parameterized SQLite queries, foreign keys, indexes, and
+/// transactions across all modules.
 class AppDatabase {
   AppDatabase._({Database? customDatabase}) : _db = customDatabase;
 
@@ -16,13 +17,63 @@ class AppDatabase {
 
   Database? _db;
 
-  /// Creates the core schema on any newly opened SQLite database.
+  /// Creates the full relational schema on any newly opened SQLite database.
   static Future<void> createCoreSchema(Database db) async {
+    await db.execute('PRAGMA foreign_keys = ON');
+
     await db.execute('''
       CREATE TABLE IF NOT EXISTS app_settings (
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
       )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS zones (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL UNIQUE,
+        description TEXT NOT NULL,
+        risk_level TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS users (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        username TEXT NOT NULL UNIQUE,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        role TEXT NOT NULL,
+        zone_id TEXT,
+        phone TEXT,
+        is_active INTEGER NOT NULL DEFAULT 1,
+        sync_state TEXT NOT NULL DEFAULT 'synced',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE SET NULL
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS sync_queue (
+        id TEXT PRIMARY KEY,
+        entity_type TEXT NOT NULL,
+        entity_id TEXT NOT NULL,
+        action TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'pending',
+        queued_at TEXT NOT NULL,
+        synced_at TEXT
+      )
+    ''');
+
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_sync_queue_status ON sync_queue(status, queued_at)
     ''');
   }
 
@@ -35,6 +86,7 @@ class AppDatabase {
       version: AppConstants.databaseVersion,
       onConfigure: (db) async => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, version) async => createCoreSchema(db),
+      onOpen: (db) async => createCoreSchema(db),
     );
     return _db!;
   }
@@ -60,6 +112,15 @@ class AppDatabase {
       'app_settings',
       {'key': key, 'value': value},
       conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<void> deleteSetting(String key) async {
+    final db = await database;
+    await db.delete(
+      'app_settings',
+      where: 'key = ?',
+      whereArgs: [key],
     );
   }
 
