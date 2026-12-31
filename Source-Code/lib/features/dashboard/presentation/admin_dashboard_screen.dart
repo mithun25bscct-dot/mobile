@@ -9,6 +9,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../auth/domain/app_user.dart';
 import '../../auth/presentation/auth_home_screen.dart';
 import '../../auth/presentation/auth_screen.dart';
+import '../../members/presentation/members_screen.dart';
 import '../data/dashboard_repository.dart';
 import '../domain/dashboard_stats.dart';
 
@@ -116,6 +117,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   : AppTheme.offlineColor,
             ),
             onPressed: stats == null ? null : _toggleOnline,
+          ),
+          IconButton(
+            tooltip: 'Manage Members',
+            icon: const Icon(Icons.groups_rounded),
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const MembersScreen()),
+              );
+              if (mounted) _load();
+            },
           ),
           IconButton(
             tooltip: 'Account & Password',
@@ -280,12 +291,30 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   const SizedBox(height: 16),
 
                   // Member Duty Roster
-                  Text(
-                    'Member Duty Roster (${stats.memberDuties.length})',
-                    style: textTheme.titleMedium?.copyWith(
-                      color: AppTheme.textWhite,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Member Duty Roster (${stats.memberDuties.length})',
+                          style: textTheme.titleMedium?.copyWith(
+                            color: AppTheme.textWhite,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () async {
+                          await Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const MembersScreen(),
+                            ),
+                          );
+                          if (mounted) _load();
+                        },
+                        icon: const Icon(Icons.manage_accounts_outlined, size: 18),
+                        label: const Text('Manage'),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 8),
                   Card(
