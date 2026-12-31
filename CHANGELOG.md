@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d005a69] - 2026-12-31 10:48:39 IST
+
+- **Progression**: `e33446e` --> `66bc883` --> `d005a69`
+- **Old Commit Hash**: `e33446e`
+- **New Commit Hash**: `d005a69`
+- **Timestamp (IST)**: `2026-12-31 10:48:39 IST`
+- **Commit Message**: `feat(theme): apply dark navy, black, electric blue, and cyan Material 3 theme`
+
+### Progression Summary
+Updated AppTheme with the requested tactical night-watch Material 3 palette: Dark Navy (#0B1F3A) primary, Black (#05070B) background, Electric Blue (#2979FF) accent, Cyan (#00E5FF) secondary, Dark Blue-Grey (#121C2A) cards with subtle borders, and White / Light Grey text.
+Set ThemeMode.dark as the default in CommunityPatrolApp and styled the skeleton screen accents with electric blue and cyan.
+Updated README.md Technology Used table to document the exact theme palette.
+Verified with flutter analyze (0 issues) and flutter test (4/4 passed).
+
+### Keylogger Report
+No new keylogger log entries were created beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The theme changes directly implement the user's explicit palette instruction in chat.
+All automated checks passed before committing and pushing to origin/main.
+
+---
+
 ## [e33446e] - 2026-12-31 10:43:02 IST
 
 - **Progression**: `170f484` --> `85fcc73` --> `e33446e`
