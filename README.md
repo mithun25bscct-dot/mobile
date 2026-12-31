@@ -53,7 +53,7 @@ Community administrators, community leaders, and patrol members can coordinate s
 | Category | Technology |
 | :--- | :--- |
 | **Framework & Language** | Flutter `3.50.4`, Dart `3.14.4` |
-| **UI & Design** | Material 3 (`material_ui`), light & dark themes |
+| **UI & Design** | Material 3 (`material_ui`) — Dark Navy (`#0B1F3A`) primary, Black (`#05070B`) background, Electric Blue (`#2979FF`) accent, Cyan (`#00E5FF`) secondary, Dark Blue-Grey (`#121C2A`) cards, White & Light Grey text |
 | **State Management** | `ChangeNotifier` (`PatrolStore`) |
 | **Local Database** | SQLite via `sqflite` + `path` (`sqflite_common_ffi` for tests/desktop) |
 | **Testing & Quality** | `flutter analyze`, `flutter test` |

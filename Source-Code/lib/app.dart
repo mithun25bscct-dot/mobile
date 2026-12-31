@@ -14,7 +14,7 @@ class CommunityPatrolApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       home: const _SkeletonHome(),
     );
   }
@@ -36,7 +36,7 @@ class _SkeletonHome extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.shield_outlined, size: 48),
+                  const Icon(Icons.shield_outlined, size: 48, color: AppTheme.cyanSecondary),
                   const SizedBox(height: 12),
                   Text(
                     'Clean Architecture Ready',
@@ -53,8 +53,8 @@ class _SkeletonHome extends StatelessWidget {
                     runSpacing: 8,
                     alignment: WrapAlignment.center,
                     children: [
-                      StatusChip(label: 'Step 3 Skeleton', color: AppTheme.seed, icon: Icons.layers_outlined),
-                      StatusChip(label: 'Offline-First', color: AppTheme.onlineColor, icon: Icons.storage_outlined),
+                      StatusChip(label: 'Step 3 Skeleton', color: AppTheme.electricBlue, icon: Icons.layers_outlined),
+                      StatusChip(label: 'Offline-First', color: AppTheme.cyanSecondary, icon: Icons.storage_outlined),
                     ],
                   ),
                 ],
