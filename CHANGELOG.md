@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [395a5c7] - 2026-12-31 11:14:21 IST
+
+- **Progression**: `67d916b` --> `f1d456d` --> `395a5c7`
+- **Old Commit Hash**: `67d916b`
+- **New Commit Hash**: `395a5c7`
+- **Timestamp (IST)**: `2026-12-31 11:14:21 IST`
+- **Commit Message**: `feat(dashboard): add Admin Dashboard with SQLite member duties, monthly stats, and Bar/Pie charts`
+
+### Progression Summary
+Extended the shared SQLite schema in AppDatabase with shifts, shift_members, attendance, and incidents tables plus foreign keys and indexes.
+Added DashboardRepository executing real SQLite COUNT, SUM(CASE WHEN ...), LEFT JOIN, GROUP BY, and strftime aggregations for monthly stats, member duty rosters, and online/offline totals.
+Built pure-Flutter CustomPainter OfflineOnlineBarChart and OfflineOnlinePieChart widgets matching the Dark Navy / Black / Electric Blue / Cyan tactical theme.
+Built AdminDashboardScreen with KPIs, sync queue replay, monthly stats list, and member duty roster, wired from AuthScreen and SplashScreen; verified flutter analyze (0 issues) and flutter test (14/14 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were recorded beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The commit directly fulfills the user's request for an Admin Dashboard with member duty and monthly stats read from SQLite plus offline and online Bar and Pie charts.
+All real SQLite aggregation tests and widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [67d916b] - 2026-12-31 11:08:08 IST
 
 - **Progression**: `859c730` --> `6252d99` --> `67d916b`
