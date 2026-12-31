@@ -53,9 +53,10 @@ abstract final class PasswordHasher {
   }
 
   static String _derive(String password, String salt, int iterations) {
-    var digestBytes = utf8.encode('$salt:$password');
+    final saltBytes = utf8.encode(salt);
+    List<int> digestBytes = utf8.encode('$salt:$password');
     for (var i = 0; i < iterations; i++) {
-      digestBytes = sha256.convert([...digestBytes, ...utf8.encode(salt)]).bytes;
+      digestBytes = sha256.convert([...digestBytes, ...saltBytes]).bytes;
     }
     return _bytesToHex(digestBytes);
   }
