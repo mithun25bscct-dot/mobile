@@ -3,7 +3,7 @@
 > **Platform:** Android & Desktop/Test (Flutter + SQLite)  
 > **Package ID:** `com.example.community_patrol` (`community_patrol`)  
 > **Database:** Single shared SQLite database (`community_patrol.db`)  
-> **Status:** In Progress — Step 3 Completed (Clean Architecture Skeleton)
+> **Status:** In Progress — Animated Splash & Onboarding Completed
 
 ---
 
@@ -70,6 +70,7 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 | **Step 1** | Template audit & environment check | Done |
 | **Step 2** | Implementation plan & shared SQLite schema | Done |
 | **Step 3** | Clean Architecture skeleton (`core/`, `shared/widgets/`, `features/`), SQLite & crypto deps, salted `PasswordHasher` | Done |
+| **M0** | Animated Nightcore Shield splash screen (`CustomPainter`), 3-page onboarding (Community Safety, Fair Scheduling, Patrol Management), Get Started / Login CTAs saved in SQLite `app_settings` | Done |
 | **M1** | Shared SQLite DB (9 tables), entities, repositories & local Auth | Next |
 | **M2** | App shell, role dashboard & offline/online sync banner | Pending |
 | **M3** | Patrol scheduling (create, assign, filter shifts) | Pending |

@@ -8,6 +8,7 @@ abstract final class AppConstants {
   static const String settingThemeMode = 'theme_mode';
   static const String settingIsOnline = 'is_online';
   static const String settingSessionUserId = 'session_user_id';
+  static const String settingOnboardingCompleted = 'onboarding_completed';
   static const String settingSeededV1 = 'seeded_v1';
 }
 
