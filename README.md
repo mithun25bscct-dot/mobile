@@ -3,7 +3,7 @@
 > **Platform:** Android & Desktop/Test (Flutter + SQLite)  
 > **Package ID:** `com.example.community_patrol` (`community_patrol`)  
 > **Database:** Single shared SQLite database (`community_patrol.db`)  
-> **Status:** In Progress — Member Management Completed (SQLite CRUD, Search & Profiles)
+> **Status:** In Progress — Milestone M3 Completed (Fair Duty Balancing & Patrol Scheduling)
 
 ---
 
@@ -74,8 +74,8 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 | **M1** | Shared SQLite DB (`app_settings`, `zones`, `users`, `sync_queue`), salted registration/login (email or username), logout, password change, role-based access (Admin / Leader / Member), input validation, offline queue & sync | Done |
 | **M2** | Admin Dashboard with member duty roster, monthly SQL stats (`strftime`/`GROUP BY`), pure-Flutter Offline vs Online Bar & Pie charts, sync queue replay | Done |
 | **M2.5** | Member Management: Add (salted hash), Edit, Delete (with confirmation), Search by name / ID / username / area, View Member Profile | Done |
-| **M3** | Patrol scheduling (create, assign, filter shifts) | Next |
-| **M4** | Attendance check-in / check-out & logs | Pending |
+| **M3** | Patrol scheduling & fair duty balancer using per-member SQLite totals for assigned, night, weekend, and completed shifts | Done |
+| **M4** | Attendance check-in / check-out & logs | Next |
 | **M5** | Incident reporting, triage & local notifications | Pending |
 | **M6** | SQL-powered analytics, admin tools & polish | Pending |
 

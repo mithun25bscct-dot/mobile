@@ -10,6 +10,7 @@ import '../../auth/domain/app_user.dart';
 import '../../auth/presentation/auth_home_screen.dart';
 import '../../auth/presentation/auth_screen.dart';
 import '../../members/presentation/members_screen.dart';
+import '../../schedule/presentation/schedule_screen.dart';
 import '../data/dashboard_repository.dart';
 import '../domain/dashboard_stats.dart';
 
@@ -117,6 +118,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   : AppTheme.offlineColor,
             ),
             onPressed: stats == null ? null : _toggleOnline,
+          ),
+          IconButton(
+            tooltip: 'Schedule & Balance',
+            icon: const Icon(Icons.calendar_month_rounded),
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ScheduleScreen(currentUserId: widget.user.id),
+                ),
+              );
+              if (mounted) _load();
+            },
           ),
           IconButton(
             tooltip: 'Manage Members',
