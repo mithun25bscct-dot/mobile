@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c9b5383] - 2026-12-31 11:18:00 IST
+
+- **Progression**: `0b8c245` --> `d551e13` --> `c9b5383`
+- **Old Commit Hash**: `0b8c245`
+- **New Commit Hash**: `c9b5383`
+- **Timestamp (IST)**: `2026-12-31 11:18:00 IST`
+- **Commit Message**: `feat(schedule): add fair duty balancing using per-member assigned, night, weekend, and completed SQLite totals`
+
+### Progression Summary
+Added PatrolShift and MemberDutyBalance domain models computing a weighted fairnessScore across total assigned (1.0), night shifts (1.5), weekend shifts (1.5), and completed shifts (0.5).
+Implemented ScheduleRepository querying per-member totals directly from SQLite (including strftime('%w', date) for weekends and night-watch hour bounds) with transactional shift creation, status updates, and offline sync_queue logging.
+Built ScheduleScreen featuring the Fair Duty Balance Board, Next Up badge, status filters, Night/Weekend chips, and a New Balanced Shift sheet with Auto-Balance candidate recommendation, wired from AdminDashboardScreen.
+Added real SQLite duty-balancer tests verifying night/weekend counting, fairest member recommendation, and offline queueing; verified flutter analyze (0 issues) and flutter test (17/17 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were recorded beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The commit directly fulfills the user's request to balance duties using per-member totals for assignment, night, weekend, and completed shifts.
+All analyzer checks and SQLite/widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [0b8c245] - 2026-12-31 11:16:14 IST
 
 - **Progression**: `395a5c7` --> `a23662a` --> `0b8c245`
