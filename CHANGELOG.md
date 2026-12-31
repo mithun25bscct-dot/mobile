@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [67d916b] - 2026-12-31 11:08:08 IST
+
+- **Progression**: `859c730` --> `6252d99` --> `67d916b`
+- **Old Commit Hash**: `859c730`
+- **New Commit Hash**: `67d916b`
+- **Timestamp (IST)**: `2026-12-31 11:08:08 IST`
+- **Commit Message**: `feat(auth): add offline/online SQLite auth, salted hashing, validation, and role home`
+
+### Progression Summary
+Expanded the shared SQLite schema in AppDatabase with zones, users (unique email/username, salted password_hash, FK to zones), sync_queue, and indexes using PRAGMA foreign_keys = ON.
+Added AuthValidators enforcing email/username format, password strength (8+ chars with letter and digit), confirm password, name, and optional phone validation.
+Implemented AuthRepository with real SQLite transactions for seeding default Admin/Leader/Member accounts, online and offline registration, login by email or username, logout, session restoration, password changes with fresh random salts, and sync_queue replay.
+Built AuthScreen and role-aware AuthHomeScreen wired directly from SplashScreen and OnboardingScreen; verified flutter analyze (0 issues) and flutter test (12/12 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were recorded beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+This commit completes the user's request for offline/online registration, login, logout, password change, salted hashing in SQLite, role-based access (Admin, Community Leader, Patrol Member), and input validation.
+All real SQLite unit tests and widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [859c730] - 2026-12-31 11:03:53 IST
 
 - **Progression**: `d005a69` --> `e3f6561` --> `859c730`
