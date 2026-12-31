@@ -8,7 +8,10 @@ import '../../../shared/widgets/status_chip.dart';
 import '../../members/data/member_repository.dart';
 import '../../members/domain/member_profile.dart';
 import '../data/schedule_repository.dart';
+import '../data/shift_config_repository.dart';
 import '../domain/patrol_shift.dart';
+import '../domain/shift_slot_config.dart';
+import 'shift_config_screen.dart';
 
 /// Patrol Scheduling screen with SQLite-backed **fair duty balancing** across
 /// total assignments, night shifts, weekend shifts, and completed shifts.
@@ -30,11 +33,13 @@ class ScheduleScreen extends StatefulWidget {
 
 class _ScheduleScreenState extends State<ScheduleScreen> {
   late final ScheduleRepository _scheduleRepo;
+  late final ShiftConfigRepository _configRepo;
   late final MemberRepository _memberRepo;
 
   List<MemberDutyBalance> _balances = [];
   List<PatrolShift> _shifts = [];
   List<PatrolZoneOption> _zones = [];
+  List<ShiftSlotConfig> _configs = [];
   String _statusFilter = 'all';
   bool _loading = true;
 
@@ -42,6 +47,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   void initState() {
     super.initState();
     _scheduleRepo = widget.scheduleRepository ?? ScheduleRepository();
+    _configRepo = ShiftConfigRepository();
     _memberRepo = widget.memberRepository ?? MemberRepository();
     _load();
   }
@@ -50,11 +56,13 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     final balances = await _scheduleRepo.getMemberDutyBalances();
     final shifts = await _scheduleRepo.getShifts(statusFilter: _statusFilter);
     final zones = await _memberRepo.getZones();
+    final configs = await _configRepo.getConfigs();
     if (!mounted) return;
     setState(() {
       _balances = balances;
       _shifts = shifts;
       _zones = zones;
+      _configs = configs;
       _loading = false;
     });
   }
@@ -71,6 +79,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         scheduleRepository: _scheduleRepo,
         zones: _zones,
         balances: _balances,
+        configs: _configs,
         leaderId: widget.currentUserId,
       ),
     );
@@ -95,6 +104,20 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       backgroundColor: AppTheme.blackBackground,
       appBar: AppBar(
         title: const Text('Patrol Schedule & Balance'),
+        actions: [
+          IconButton(
+            tooltip: 'Shift Rules & Overlaps',
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: () async {
+              final changed = await Navigator.of(context).push<bool>(
+                MaterialPageRoute<bool>(
+                  builder: (_) => const ShiftConfigScreen(),
+                ),
+              );
+              if (changed == true && mounted) _load();
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppTheme.electricBlue,
@@ -365,12 +388,14 @@ class _CreateShiftSheet extends StatefulWidget {
     required this.scheduleRepository,
     required this.zones,
     required this.balances,
+    required this.configs,
     required this.leaderId,
   });
 
   final ScheduleRepository scheduleRepository;
   final List<PatrolZoneOption> zones;
   final List<MemberDutyBalance> balances;
+  final List<ShiftSlotConfig> configs;
   final String leaderId;
 
   @override
@@ -383,8 +408,10 @@ class _CreateShiftSheetState extends State<_CreateShiftSheet> {
   final _notesCtrl = TextEditingController();
   late String _zoneId;
   late String _dateStr;
+  String _selectedSlotKey = 'night';
   String _startTime = '22:00';
-  String _endTime = '01:00';
+  String _endTime = '06:00';
+  int _targetMemberCount = 2;
   final Set<String> _selectedMemberIds = {};
   bool _saving = false;
 
@@ -393,12 +420,30 @@ class _CreateShiftSheetState extends State<_CreateShiftSheet> {
     super.initState();
     _zoneId = widget.zones.first.id;
     _dateStr = AppDateUtils.formatIsoDate(DateTime.now());
+    _applySlotConfig(_selectedSlotKey);
+  }
+
+  ShiftSlotConfig? _findConfig(String slotKey) {
+    for (final c in widget.configs) {
+      if (c.slotKey == slotKey) return c;
+    }
+    return null;
+  }
+
+  void _applySlotConfig(String slotKey) {
+    final cfg = _findConfig(slotKey);
+    if (cfg != null) {
+      _selectedSlotKey = cfg.slotKey;
+      _startTime = cfg.startTime;
+      _endTime = cfg.endTime;
+      _targetMemberCount = cfg.memberCount;
+    }
     _autoAssignFairest();
   }
 
   Future<void> _autoAssignFairest() async {
     final recommended = await widget.scheduleRepository.recommendBalancedMembers(
-      count: 2,
+      count: _targetMemberCount,
       date: _dateStr,
       startTime: _startTime,
     );
@@ -482,20 +527,25 @@ class _CreateShiftSheetState extends State<_CreateShiftSheet> {
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      initialValue: _startTime,
-                      decoration: const InputDecoration(labelText: 'Start'),
-                      items: const [
-                        DropdownMenuItem(value: '06:00', child: Text('06:00 (Morning)')),
-                        DropdownMenuItem(value: '14:00', child: Text('14:00 (Afternoon)')),
-                        DropdownMenuItem(value: '18:00', child: Text('18:00 (Evening)')),
-                        DropdownMenuItem(value: '22:00', child: Text('22:00 (Night)')),
-                      ],
+                      initialValue: _selectedSlotKey,
+                      decoration: const InputDecoration(labelText: 'Shift Slot'),
+                      items: widget.configs.isEmpty
+                          ? const [
+                              DropdownMenuItem(value: 'morning', child: Text('Morning (06:00–14:00)')),
+                              DropdownMenuItem(value: 'evening', child: Text('Evening (14:00–22:00)')),
+                              DropdownMenuItem(value: 'night', child: Text('Night (22:00–06:00)')),
+                            ]
+                          : widget.configs
+                              .map(
+                                (c) => DropdownMenuItem(
+                                  value: c.slotKey,
+                                  child: Text('${c.label} (${c.startTime}–${c.endTime})'),
+                                ),
+                              )
+                              .toList(),
                       onChanged: (v) {
                         if (v != null) {
-                          setState(() {
-                            _startTime = v;
-                            _endTime = v == '22:00' ? '01:00' : '21:00';
-                          });
+                          setState(() => _applySlotConfig(v));
                         }
                       },
                     ),
@@ -507,6 +557,11 @@ class _CreateShiftSheetState extends State<_CreateShiftSheet> {
                     label: const Text('Auto-Balance'),
                   ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Target members: $_targetMemberCount • Time: $_startTime–$_endTime',
+                style: const TextStyle(color: AppTheme.textLightGrey, fontSize: 12),
               ),
               const SizedBox(height: 12),
               Text(

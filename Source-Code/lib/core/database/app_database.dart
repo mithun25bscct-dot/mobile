@@ -149,6 +149,18 @@ class AppDatabase {
     await db.execute('''
       CREATE INDEX IF NOT EXISTS idx_sync_queue_status ON sync_queue(status, queued_at)
     ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS shift_configs (
+        slot_key TEXT PRIMARY KEY,
+        label TEXT NOT NULL,
+        start_time TEXT NOT NULL,
+        duration_hours INTEGER NOT NULL,
+        member_count INTEGER NOT NULL,
+        overlap_areas TEXT NOT NULL DEFAULT '',
+        updated_at TEXT NOT NULL
+      )
+    ''');
   }
 
   Future<Database> get database async {

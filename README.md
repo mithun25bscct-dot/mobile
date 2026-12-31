@@ -44,6 +44,7 @@ Community administrators, community leaders, and patrol members can coordinate s
 - `incidents` — reported incidents, severity, category, triage status, resolution note
 - `notifications` — local alerts and broadcast inbox
 - `sync_queue` — offline-to-online outbox queue with status & timestamps
+- `shift_configs` — Admin Morning / Evening / Night start times, durations, required member counts & overlap areas
 - `app_settings` — local theme mode, online/offline toggle, and session state
 
 ---
@@ -75,6 +76,7 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 | **M2** | Admin Dashboard with member duty roster, monthly SQL stats (`strftime`/`GROUP BY`), pure-Flutter Offline vs Online Bar & Pie charts, sync queue replay | Done |
 | **M2.5** | Member Management: Add (salted hash), Edit, Delete (with confirmation), Search by name / ID / username / area, View Member Profile | Done |
 | **M3** | Patrol scheduling & fair duty balancer using per-member SQLite totals for assigned, night, weekend, and completed shifts | Done |
+| **M3.5** | Admin Shift Rules (`shift_configs`): configure Morning, Evening & Night start time, duration (auto end time), member count & overlap areas | Done |
 | **M4** | Attendance check-in / check-out & logs | Next |
 | **M5** | Incident reporting, triage & local notifications | Pending |
 | **M6** | SQL-powered analytics, admin tools & polish | Pending |
