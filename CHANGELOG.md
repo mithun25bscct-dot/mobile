@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e5b14f4] - 2026-12-31 11:20:05 IST
+
+- **Progression**: `c9b5383` --> `b479cc2` --> `e5b14f4`
+- **Old Commit Hash**: `c9b5383`
+- **New Commit Hash**: `e5b14f4`
+- **Timestamp (IST)**: `2026-12-31 11:20:05 IST`
+- **Commit Message**: `feat(schedule): add admin Morning/Evening/Night shift rules, duration, member count, and overlap areas`
+
+### Progression Summary
+Added the shift_configs table to the shared SQLite schema in AppDatabase for Morning, Evening, and Night shift policy rules.
+Created ShiftSlotConfig (with automatic overnight-safe endTime computation) and ShiftConfigRepository with default seeding, transactional saves, and offline sync_queue logging.
+Built ShiftConfigScreen allowing Admins to configure start time, duration (1–12h), required member count (1–20), and allowed overlap areas (zone chips), wired into ScheduleScreen and New Balanced Shift auto-fill.
+Added real SQLite tests in shift_config_test.dart verifying defaults, overnight end-time wraparound, overlap area persistence, and offline queueing; verified flutter analyze (0 issues) and flutter test (18/18 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were recorded beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The commit directly fulfills the user's request allowing Admins to set Morning, Evening, and Night shift time, duration, member count, and overlap areas.
+All analyzer checks and SQLite/widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [c9b5383] - 2026-12-31 11:18:00 IST
 
 - **Progression**: `0b8c245` --> `d551e13` --> `c9b5383`
