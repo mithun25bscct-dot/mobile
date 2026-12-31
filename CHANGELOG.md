@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9a1d0f9] - 2026-12-31 10:38:47 IST
+
+- **Progression**: `a95a8d8` --> `9a1d0f9`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `9a1d0f9`
+- **Timestamp (IST)**: `2026-12-31 10:38:47 IST`
+- **Commit Message**: `docs(plan): add implementation plan and README for offline community patrol`
+
+### Progression Summary
+Added IMPLEMENTATION_PLAN.md defining the staged build plan (M1–M6) for Offline Community Patrol with zero external services.
+Specified one shared SQLite database (community_patrol.db) with 9 normalized tables, foreign keys, indexes, transactions, and a sync_queue outbox.
+Defined Admin, Community Leader, and Patrol Member role permissions across auth, dashboard, scheduling, attendance, incidents, notifications, and analytics.
+Updated README.md with the project overview, architecture constraints, SQLite schema summary, staged plan status, and setup instructions.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-22-00.log captures the session inside Visual Studio Code for the greatest workspace.
+It records the initial request to build Offline Community Patrol in stages without generating the whole app at once.
+It also records the strict follow-up constraints: no Firebase/Supabase/cloud/external APIs, one shared SQLite database with real operations, and pushing with a proper README on every change.
+The log matches the planning and documentation scope committed in 9a1d0f9 with no app source code added yet.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
