@@ -3,7 +3,7 @@
 > **Platform:** Android & Desktop/Test (Flutter + SQLite)  
 > **Package ID:** `com.example.community_patrol` (`community_patrol`)  
 > **Database:** Single shared SQLite database (`community_patrol.db`)  
-> **Status:** In Progress — Step 2 Completed (Plan & Architecture)
+> **Status:** In Progress — Step 3 Completed (Clean Architecture Skeleton)
 
 ---
 
@@ -19,7 +19,7 @@ Community administrators, community leaders, and patrol members can coordinate s
 
 - **Zero External Services:** No Firebase, no Supabase, no cloud backend, no external APIs.
 - **One Shared SQLite Database:** All modules share `community_patrol.db` with `PRAGMA foreign_keys = ON`, relational tables, indexes, parameterized CRUD, and `db.transaction(...)` writes.
-- **Local Role-Based Auth:** Credentials stored and verified locally in the `users` table using pure-Dart salted SHA-256 hashes.
+- **Local Role-Based Auth:** Credentials stored and verified locally in the `users` table using `PasswordHasher` (per-user random cryptographic salt + iterative SHA-256 stretching, constant-time comparison — **plaintext passwords are never stored**).
 - **Online / Offline Sync Queue:** Real SQLite `sync_queue` table tracks pending offline mutations and reconciles them when switched online.
 
 ---
@@ -69,8 +69,8 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 | :--- | :--- | :---: |
 | **Step 1** | Template audit & environment check | Done |
 | **Step 2** | Implementation plan & shared SQLite schema | Done |
-| **Step 3** | Rename project & create compiling folder skeleton | Next |
-| **M1** | Shared SQLite DB, models, repository & local Auth | Pending |
+| **Step 3** | Clean Architecture skeleton (`core/`, `shared/widgets/`, `features/`), SQLite & crypto deps, salted `PasswordHasher` | Done |
+| **M1** | Shared SQLite DB (9 tables), entities, repositories & local Auth | Next |
 | **M2** | App shell, role dashboard & offline/online sync banner | Pending |
 | **M3** | Patrol scheduling (create, assign, filter shifts) | Pending |
 | **M4** | Attendance check-in / check-out & logs | Pending |
@@ -84,6 +84,11 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design and sch
 ```text
 .
 ├── Source-Code/          # Flutter app (lib/, android/, web/, test/, pubspec.yaml)
+│   └── lib/
+│       ├── core/         # Constants, AppDatabase (SQLite), PasswordHasher, theme, utils
+│       ├── shared/widgets/ # Reusable StatCard, StatusChip, EmptyState widgets
+│       └── features/     # auth, dashboard, schedule, attendance, incidents,
+│                         # notifications, analytics, sync, profile (domain/data/presentation)
 ├── apk/                  # Release APK/AAB output location
 ├── assets/screenshots/   # Milestone development screenshots
 ├── setup/                # Agent workflow docs & keylogger tooling

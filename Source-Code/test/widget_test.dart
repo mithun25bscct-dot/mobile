@@ -1,13 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:rainwater_calculator/app.dart';
+import 'package:community_patrol/app.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('App skeleton renders Clean Architecture status', (tester) async {
+    await tester.pumpWidget(const CommunityPatrolApp());
+
+    expect(find.text('Offline Community Patrol'), findsOneWidget);
+    expect(find.text('Clean Architecture Ready'), findsOneWidget);
   });
 }

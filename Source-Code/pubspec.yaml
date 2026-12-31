@@ -1,5 +1,5 @@
-name: rainwater_calculator
-description: "A new Flutter project."
+name: community_patrol
+description: "Offline-first community watch patrol duty scheduler with one shared SQLite database."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -31,11 +31,14 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.14.0
-  shared_preferences: ^2.5.3
+  sqflite: ^2.4.1
+  path: ^1.9.1
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  sqflite_common_ffi: ^2.3.4
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
