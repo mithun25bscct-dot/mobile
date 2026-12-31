@@ -72,6 +72,80 @@ class AppDatabase {
     await db.execute('''
       CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)
     ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS shifts (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        zone_id TEXT NOT NULL,
+        leader_id TEXT NOT NULL,
+        date TEXT NOT NULL,
+        start_time TEXT NOT NULL,
+        end_time TEXT NOT NULL,
+        status TEXT NOT NULL,
+        notes TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'synced',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE CASCADE,
+        FOREIGN KEY (leader_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS shift_members (
+        shift_id TEXT NOT NULL,
+        member_id TEXT NOT NULL,
+        PRIMARY KEY (shift_id, member_id),
+        FOREIGN KEY (shift_id) REFERENCES shifts(id) ON DELETE CASCADE,
+        FOREIGN KEY (member_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS attendance (
+        id TEXT PRIMARY KEY,
+        shift_id TEXT NOT NULL,
+        member_id TEXT NOT NULL,
+        status TEXT NOT NULL,
+        check_in_at TEXT,
+        check_out_at TEXT,
+        note TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'synced',
+        UNIQUE(shift_id, member_id),
+        FOREIGN KEY (shift_id) REFERENCES shifts(id) ON DELETE CASCADE,
+        FOREIGN KEY (member_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS incidents (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        severity TEXT NOT NULL,
+        zone_id TEXT NOT NULL,
+        reported_by_id TEXT NOT NULL,
+        description TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'open',
+        resolution_note TEXT,
+        sync_state TEXT NOT NULL DEFAULT 'synced',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE CASCADE,
+        FOREIGN KEY (reported_by_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+    ''');
+
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_shifts_date_status ON shifts(date, status)
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_attendance_member ON attendance(member_id, status)
+    ''');
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_incidents_status_severity ON incidents(status, severity)
+    ''');
     await db.execute('''
       CREATE INDEX IF NOT EXISTS idx_sync_queue_status ON sync_queue(status, queued_at)
     ''');

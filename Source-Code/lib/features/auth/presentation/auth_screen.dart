@@ -7,6 +7,7 @@ import '../../../shared/widgets/nightcore_shield_logo.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../data/auth_repository.dart';
 import '../domain/app_user.dart';
+import '../../dashboard/presentation/admin_dashboard_screen.dart';
 import 'auth_home_screen.dart';
 
 enum AuthScreenMode { login, register }
@@ -146,13 +147,17 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   void _navigateToHome(AppUser user) {
+    final Widget destination = user.role == UserRole.admin
+        ? AdminDashboardScreen(
+            user: user,
+            authRepository: widget.authRepository,
+          )
+        : AuthHomeScreen(
+            user: user,
+            authRepository: widget.authRepository,
+          );
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
-        builder: (_) => AuthHomeScreen(
-          user: user,
-          authRepository: widget.authRepository,
-        ),
-      ),
+      MaterialPageRoute<void>(builder: (_) => destination),
     );
   }
 

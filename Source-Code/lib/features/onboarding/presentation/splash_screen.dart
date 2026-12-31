@@ -8,6 +8,7 @@ import '../../../shared/widgets/nightcore_shield_logo.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/auth_home_screen.dart';
 import '../../auth/presentation/auth_screen.dart';
+import '../../dashboard/presentation/admin_dashboard_screen.dart';
 import '../data/onboarding_repository.dart';
 import 'onboarding_screen.dart';
 
@@ -76,10 +77,15 @@ class _SplashScreenState extends State<SplashScreen>
           authRepository: widget.authRepository,
         );
       } else if (currentUser != null) {
-        target = AuthHomeScreen(
-          user: currentUser,
-          authRepository: widget.authRepository,
-        );
+        target = currentUser.role == UserRole.admin
+            ? AdminDashboardScreen(
+                user: currentUser,
+                authRepository: widget.authRepository,
+              )
+            : AuthHomeScreen(
+                user: currentUser,
+                authRepository: widget.authRepository,
+              );
       } else {
         target = AuthScreen(authRepository: widget.authRepository);
       }
