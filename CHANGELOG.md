@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [170f484] - 2026-12-31 10:42:15 IST
+
+- **Progression**: `9a1d0f9` --> `b9440dd` --> `170f484`
+- **Old Commit Hash**: `9a1d0f9`
+- **New Commit Hash**: `170f484`
+- **Timestamp (IST)**: `2026-12-31 10:42:15 IST`
+- **Commit Message**: `feat(arch): rename project and add Clean Architecture skeleton with salted hasher`
+
+### Progression Summary
+Renamed the Flutter package and Android configuration from rainwater_calculator to community_patrol (com.example.community_patrol) and removed the old starter screens.
+Added sqflite, path, crypto, and sqflite_common_ffi dependencies for a single shared SQLite database with zero external cloud services.
+Created the Clean Architecture folder skeleton under Source-Code/lib/ (core/, shared/widgets/, and features/ across all 9 modules) with Material 3 light/dark theme and reusable widgets.
+Added PasswordHasher using random per-user cryptographic salts, iterative SHA-256 stretching, and constant-time comparison alongside unit tests, and updated README.md.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-22-00.log remains the newest session log in Visual Studio Code.
+It aligns with the user's follow-up directives requesting Clean Architecture (core, features, shared widgets) and salted password hashing with no plaintext storage.
+No new log entries contradict the changes committed in 170f484.
+
+---
+
 ## [9a1d0f9] - 2026-12-31 10:38:47 IST
 
 - **Progression**: `a95a8d8` --> `9a1d0f9`
