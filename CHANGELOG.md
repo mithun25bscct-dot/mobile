@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [859c730] - 2026-12-31 11:03:53 IST
+
+- **Progression**: `d005a69` --> `e3f6561` --> `859c730`
+- **Old Commit Hash**: `d005a69`
+- **New Commit Hash**: `859c730`
+- **Timestamp (IST)**: `2026-12-31 11:03:53 IST`
+- **Commit Message**: `feat(onboarding): add animated Nightcore Shield splash, 3-page onboarding, and SQLite persistence`
+
+### Progression Summary
+Added NightcoreShieldLogo drawn with Flutter CustomPainter featuring a dark-navy faceted core, electric-blue/cyan gradient rim, radar arcs, glow halo, and guard chevron.
+Built SplashScreen with scale/fade/glow animation that checks SQLite onboarding completion before routing to OnboardingScreen or AuthEntryPlaceholder.
+Built a 3-page OnboardingScreen covering Community Safety, Fair Scheduling, and Patrol Management with Get Started and Login buttons that persist onboarding_completed='true' in the shared SQLite app_settings table.
+Added OnboardingRepository, real SQLite sqflite_common_ffi tests, and Splash/Onboarding widget tests; verified flutter analyze (0 issues) and flutter test (7/7 passed), and updated README.md.
+
+### Keylogger Report
+No new keylogger entries were added beyond setup/keylogger/Windows/logs/2026-12-31__10-22-00.log.
+The commit directly implements the user's request for the animated Nightcore Shield splash screen, onboarding flow, Get Started / Login CTAs, and SQLite completion tracking.
+All static analysis and unit/widget tests passed cleanly before pushing to origin/main.
+
+---
+
 ## [d005a69] - 2026-12-31 10:48:39 IST
 
 - **Progression**: `e33446e` --> `66bc883` --> `d005a69`
